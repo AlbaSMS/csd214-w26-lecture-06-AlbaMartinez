@@ -10,7 +10,7 @@ public interface IRepository<T> {
 
     // In-Class Exercise methods
     long count();
-    int deleteAll();
+    int deleteAll(); // Returns the number of rows deleted
 
     void close(); // To close EntityManager resource
 }

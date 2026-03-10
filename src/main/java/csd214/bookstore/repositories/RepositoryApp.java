@@ -51,6 +51,12 @@ public class RepositoryApp {
             System.out.println("\n--- Remaining Items ---");
             repo.findAll().forEach(System.out::println);
 
+            // Wipe the database
+            System.out.println("\n--- System Reset ---");
+            int rowsDeleted = repo.deleteAll();
+            System.out.println("Inventory wiped! " + rowsDeleted + " items were destroyed."); // Verify
+            System.out.println("Remaining items: " + repo.findAll().size()); // Should be 0
+
         } finally {
             repo.close();
         }
